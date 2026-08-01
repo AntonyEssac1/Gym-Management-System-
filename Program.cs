@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.Design;
-using System.Reflection;
-using System.Threading.Channels;
-using System.Xml.Linq;
+﻿
 
 namespace gymManagementSystem
 {
@@ -172,11 +169,17 @@ namespace gymManagementSystem
 
 
             Console.WriteLine("\n========== Member Information ==========\n");
+            Console.WriteLine("--------------------------");
             Console.WriteLine($"ID: {id}");
+            Console.WriteLine("--------------------------");
             Console.WriteLine($"Name: {name}");
+            Console.WriteLine("--------------------------");
             Console.WriteLine($"Age: {age}");
+            Console.WriteLine("--------------------------");
             Console.WriteLine($"Gender: {gender}");
+            Console.WriteLine("--------------------------");
             Console.WriteLine($"Membership: {member}");
+            Console.WriteLine("--------------------------");
 
             int membershipPrice = 0;
 
@@ -190,6 +193,8 @@ namespace gymManagementSystem
             }
 
             Console.WriteLine($"Membership Price Is: {membershipPrice} $");
+            Console.WriteLine("--------------------------");
+
 
 
 
