@@ -1,0 +1,14 @@
+# Gym Management System
+
+A simple C# console application for gym member registration with input validation.
+
+## Features
+
+* Register a new member
+* Validate a 9-digit ID (must not start with `0`)
+* Validate name and age
+* Select gender
+* Select membership type (Standard / Premium)
+* Display membership price
+* Print member information
+
