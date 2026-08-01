@@ -1,38 +1,37 @@
-﻿using System.ComponentModel.Design;
-using System.Reflection;
-using System.Threading.Channels;
-using System.Xml.Linq;
+
 
 namespace gymManagementSystem
 {
     internal class Program
     {
-        static string GetID(string? id) {
-            bool istrue;
+        static string GetID() {
+            bool  isInputValid = false;
+            string? id;
           do
             {
                 Console.WriteLine("Enter the 9-digit ID , The ID must not start with 0 :  ");
                  id = Console.ReadLine();
 
-                if (id != null && id.Length == 9 && id.All(char.IsDigit) && !id.StartsWith("0"))
+                if (!string.IsNullOrWhiteSpace(id) && id.Length == 9 && id.All(char.IsDigit) && !id.StartsWith("0"))
                 {
-                    istrue = true;
+                    isInputValid = true;
                 }
                 else
                 {
                     Console.WriteLine("Your Input Is Invalid, Try Again !");
-                    istrue = false;
+                    isInputValid = false;
                 }
 
-            } while (istrue != true);
+            } while (!isInputValid);
             return id;
 
             
         }
 
-        static string  GetName(string? name  )
+        static string  GetName()
         {
-            bool istrue;
+            bool isInputValid;
+            string name;
 
             do
             {
@@ -43,54 +42,51 @@ namespace gymManagementSystem
                 if (string.IsNullOrWhiteSpace(name) || name.Any(char.IsDigit))
                 {
                     Console.WriteLine("Invalid Input Try Again !");
-                    istrue = false;
+                    isInputValid = false;
                 }
                 else
-                {
-                    istrue = true;
-                }
+                    isInputValid = true;
 
-
-            } while (istrue != true);
+            } while (!isInputValid);
             return name;
 
         }
-        
 
-        static int GetAge (int Age)
+
+        static int GetAge()
         {
-            bool istrue;
+            bool isInputValid = false;
             int age = 0;
+
             do
             {
-                Console.WriteLine("Enter An Age between 16 and 50. ");
-                int.TryParse(Console.ReadLine(), out  age);
+                Console.Write("Enter an age between 16 and 50: ");
+
+                if (!int.TryParse(Console.ReadLine(), out age))
+                {
+                    Console.WriteLine("Please enter a valid number.");
+                    continue;
+                }
 
                 if (age < 16 || age > 50)
                 {
-                    Console.WriteLine("Invalid Input. Please Enter An Age Between 16 And 50.!");
-                    istrue = false;
+                    Console.WriteLine("Age must be between 16 and 50.");
+                    continue;
                 }
-                else {
-                    istrue = true;
-                 }
-             
-               
-                
-              
 
-            } while (!istrue);
+                isInputValid = true;
+
+            } while (!isInputValid);
+
             return age;
-
-
         }
 
         static GenderEnum GetGender()
         {
 
-            bool isTrue;
+            bool isInputValid;
             GenderEnum gender = GenderEnum.Male;
-            do
+           do
             {
                 Console.WriteLine("choice Your Gender : ");
                 Console.WriteLine("1- Male");
@@ -106,90 +102,81 @@ namespace gymManagementSystem
                         
                     };
 
-                    isTrue = true;
+                    isInputValid = true;
                 }
                 else
                 {
                     Console.WriteLine("Invalid choice. Try again!");
-                    isTrue = false;
+                    isInputValid = false;
                 }
 
 
 
 
-            } while (!isTrue);
+            } while (!isInputValid);
             return gender;
         }
         
 
-        static MembershipType getMembershipType()
+        static MembershipType GetMembershipType()
         {
-            bool isTrue = false;
-            do
+            while (true)
             {
                 Console.WriteLine("choice Your Membership Type : ");
                 Console.WriteLine(" 1- Standard ");
                 Console.WriteLine(" 2- Premium ");
 
-               if ( int.TryParse(Console.ReadLine(), out int choiceing))
-                {
-                    if (choiceing is 1 or 2)
-                    {
-                        isTrue = true;
-     
-                        return choiceing switch
+               if ( int.TryParse(Console.ReadLine(), out int choice ) && (choice is 1 or 2))
+                {      
+                        return choice switch
                         {
                             1 => MembershipType.Standard,
                             2 => MembershipType.Premium
-                        };
- 
-
-                    }
-                  
+                        }; 
 
                 }
-
+               
                 Console.WriteLine("Invalid choice. Please enter 1 or 2.");
-             
+
+            }
 
 
-            } while (!isTrue);
-            return MembershipType.Standard;
         }
 
+
+        static void PrintLine()
+        {
+            Console.WriteLine("---------------------------------");
+        }
        
 
             static void Main(string[] args)
         {
-            string? id = GetID(null);
-            string? name = GetName(null);
-            int age = GetAge(0);
+            string? id = GetID();
+            string? name = GetName();
+            int age = GetAge();
             GenderEnum gender = GetGender();
-            MembershipType member = getMembershipType();
+            MembershipType member = GetMembershipType(); 
 
 
 
             Console.WriteLine("\n========== Member Information ==========\n");
-            Console.WriteLine("--------------------------");
+            PrintLine();
             Console.WriteLine($"ID: {id}");
-            Console.WriteLine("--------------------------");
+            PrintLine();
             Console.WriteLine($"Name: {name}");
-            Console.WriteLine("--------------------------");
+            PrintLine();
             Console.WriteLine($"Age: {age}");
-            Console.WriteLine("--------------------------");
+            PrintLine();
             Console.WriteLine($"Gender: {gender}");
-            Console.WriteLine("--------------------------");
+            PrintLine();
             Console.WriteLine($"Membership: {member}");
-            Console.WriteLine("--------------------------");
-                
-            int membershipPrice = 0;
-            if (member == MembershipType.Standard)
-                membershipPrice = 500;
-            else if (member == MembershipType.Premium)
-                membershipPrice = 700;
-            Console.WriteLine($"Membership Price Is: {membershipPrice} $");
-            Console.WriteLine("--------------------------");
+            PrintLine();
 
+            int membershipPrice = member == MembershipType.Standard ? 500 : 700;
+        
+            Console.WriteLine($"Membership Price Is: {membershipPrice}$");
+            PrintLine();
 
 
 
